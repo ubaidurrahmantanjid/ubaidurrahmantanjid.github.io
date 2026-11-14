@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ফ্রি টুলস — GPA, বয়স ও গ্রেড ক্যালকুলেটর | StudyMate BD</title>
+<meta name="description" content="বাংলাদেশের বোর্ড নিয়মে GPA ক্যালকুলেটর, সঠিক বয়স ক্যালকুলেটর এবং নম্বর থেকে গ্রেড রূপান্তর — সম্পূর্ণ ফ্রি অনলাইন টুলস।">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#0f2a43;--teal:#0e7c66;--amber:#f2a81d;--bg:#f6f8f7;--card:#ffffff;--text:#1d2b33;--muted:#5b6b73;--line:#e2e9e6}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Hind Siliguri',system-ui,sans-serif;background:var(--bg);color:var(--text);line-height:1.65}
+a{color:var(--teal);text-decoration:none}
+header{background:var(--navy);color:#fff;position:sticky;top:0;z-index:50;box-shadow:0 2px 10px rgba(0,0,0,.15)}
+.nav{max-width:1080px;margin:auto;display:flex;align-items:center;justify-content:space-between;padding:12px 18px}
+.logo{font-size:1.35rem;font-weight:700;color:#fff}
+.logo span{color:var(--amber)}
+.nav nav a{color:#dfe9e4;margin-left:20px;font-weight:500}
+.nav nav a:hover,.nav nav a.active{color:var(--amber)}
+.wrap{max-width:860px;margin:auto;padding:28px 18px}
+h1{color:var(--navy);font-size:1.7rem;margin-bottom:6px}
+h2{color:var(--navy);font-size:1.3rem;margin-bottom:8px}
+p.lead{color:var(--muted);margin-bottom:10px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:22px;box-shadow:0 1px 4px rgba(15,42,67,.05);margin-bottom:26px}
+input{font-family:inherit;font-size:1rem;padding:9px 11px;border:1px solid #c4d2cc;border-radius:8px;width:100%}
+label{font-weight:500;display:block;margin-bottom:5px}
+.field{margin-bottom:14px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:560px){.grid2{grid-template-columns:1fr}}
+.calc-btn{background:var(--teal);color:#fff;border:none;font-weight:600;padding:11px 24px;border-radius:8px;cursor:pointer;font-family:inherit;font-size:1rem}
+.calc-btn:hover{background:#0a6353}
+.result{background:#e5f3ef;border:1px solid #bfe0d5;border-radius:10px;padding:14px 16px;margin-top:16px;font-weight:600;color:var(--navy);display:none}
+.small{color:var(--muted);font-size:.9rem;margin-top:10px}
+.adslot{background:#eef1f0;border:1.5px dashed #b9c6c1;border-radius:10px;color:#7a8a84;text-align:center;padding:22px 10px;margin:26px 0;font-size:.9rem;letter-spacing:.04em}
+footer{background:var(--navy);color:#c8d6cf;margin-top:44px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:14px;justify-content:space-between;align-items:center;max-width:1080px}
+footer a{color:#e9f2ec;margin-right:16px}
+</style>
+</head>
+<body>
+<header>
+  <div class="nav">
+    <a class="logo" href="index.html">Study<span>Mate</span> BD</a>
+    <nav>
+      <a href="index.html">হোম</a>
+      <a href="study.html">স্টাডি নোটস</a>
+      <a href="tools.html" class="active">টুলস</a>
+    </nav>
+  </div>
+</header>
+
+<div class="wrap">
+  <h1>ফ্রি অনলাইন টুলস</h1>
+  <p class="lead">কোনো সাইন-আপ লাগবে না — সরাসরি হিসাব করো।</p>
+
+  <div class="card" id="gpa">
+    <h2>🎓 GPA ক্যালকুলেটর (SSC / HSC)</h2>
+    <p class="lead">প্রতিটি বিষয়ে প্রাপ্ত নম্বর (১০০-র মধ্যে) বসাও। চতুর্থ (ঐচ্ছিক) বিষয় না থাকলে ঘরটি ফাঁকা রাখো।</p>
+    <div class="grid2">
+      <div class="field"><label>বাংলা</label><input type="number" id="m1" min="0" max="100" placeholder="যেমন: 82"></div>
+      <div class="field"><label>ইংরেজি</label><input type="number" id="m2" min="0" max="100" placeholder="যেমন: 75"></div>
+      <div class="field"><label>গণিত / ICT</label><input type="number" id="m3" min="0" max="100" placeholder="যেমন: 90"></div>
+      <div class="field"><label>বিষয় ৪ (যেমন: পদার্থবিজ্ঞান)</label><input type="number" id="m4" min="0" max="100"></div>
+      <div class="field"><label>বিষয় ৫ (যেমন: রসায়ন)</label><input type="number" id="m5" min="0" max="100"></div>
+      <div class="field"><label>বিষয় ৬ (যেমন: জীববিজ্ঞান)</label><input type="number" id="m6" min="0" max="100"></div>
+      <div class="field"><label>চতুর্থ বিষয় (ঐচ্ছিক)</label><input type="number" id="m7" min="0" max="100" placeholder="না থাকলে ফাঁকা রাখো"></div>
+    </div>
+    <button class="calc-btn" onclick="calcGPA()">GPA হিসাব করো</button>
+    <div class="result" id="gpaResult"></div>
+    <p class="small">নিয়ম: বোর্ডের গ্রেডিং অনুযায়ী পয়েন্ট বের করে ৬টি মূল বিষয়ের গড় নেওয়া হয়; চতুর্থ বিষয়ে ২.০০-এর বেশি পয়েন্ট বোনাস হিসেবে যোগ হয়। কোনো মূল বিষয়ে F (৩৩-এর কম) থাকলে ফলাফল অকৃতকার্য। বাংলা ও ইংরেজির দুই পত্র মিলিয়ে বোর্ড যেভাবে হিসাব করে, বাস্তব ফলাফলে সামান্য পার্থক্য হতে পারে — এটি একটি নির্ভরযোগ্য অনুমান।</p>
+  </div>
+
+  <div class="adslot">বিজ্ঞাপন · ADVERTISEMENT</div>
+
+  <div class="card" id="age">
+    <h2>🎂 বয়স ক্যালকুলেটর</h2>
+    <p class="lead">জন্মতারিখ দাও — আজকের তারিখ পর্যন্ত সঠিক বয়স বছর, মাস ও দিনে বের হয়ে যাবে।</p>
+    <div class="field"><label>জন্মতারিখ</label><input type="date" id="dob"></div>
+    <button class="calc-btn" onclick="calcAge()">বয়স হিসাব করো</button>
+    <div class="result" id="ageResult"></div>
+    <p class="small">চাকরির আবেদন, ভর্তি ও পাসপোর্টের ফরমে বয়স যাচাইয়ের জন্য ব্যবহার করো।</p>
+  </div>
+
+  <div class="card" id="grade">
+    <h2>🔤 নম্বর → গ্রেড রূপান্তর</h2>
+    <p class="lead">একটি বিষয়ের নম্বর বসালেই লেটার গ্রেড ও গ্রেড পয়েন্ট দেখা যাবে।</p>
+    <div class="field"><label>প্রাপ্ত নম্বর (১০০-র মধ্যে)</label><input type="number" id="singleMark" min="0" max="100" placeholder="যেমন: 67"></div>
+    <button class="calc-btn" onclick="calcGrade()">গ্রেড দেখো</button>
+    <div class="result" id="gradeResult"></div>
+    <p class="small">বোর্ডের মানক গ্রেডিং: ৮০+ = A+ (5.00) · ৭০–৭৯ = A (4.00) · ৬০–৬৯ = A− (3.50) · ৫০–৫৯ = B (3.00) · ৪০–৪৯ = C (2.00) · ৩৩–৩৯ = D (1.00) · ৩৩-এর কম = F (0.00)</p>
+  </div>
+</div>
+
+<footer>
+  <div class="wrap">
+    <div>© 2026 StudyMate BD</div>
+    <div>
+      <a href="privacy.html">Privacy Policy</a>
+      <a href="index.html">হোম</a>
+      <a href="study.html">স্টাডি নোটস</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+function pointOf(m){
+  if(m>=80) return [5.00,'A+'];
+  if(m>=70) return [4.00,'A'];
+  if(m>=60) return [3.50,'A-'];
+  if(m>=50) return [3.00,'B'];
+  if(m>=40) return [2.00,'C'];
+  if(m>=33) return [1.00,'D'];
+  return [0.00,'F'];
+}
+function calcGPA(){
+  var ids=['m1','m2','m3','m4','m5','m6'], total=0, fail=false, missing=false;
+  for(var i=0;i<ids.length;i++){
+    var v=document.getElementById(ids[i]).value;
+    if(v===''){ missing=true; break; }
+    var m=parseFloat(v);
+    if(isNaN(m)||m<0||m>100){ missing=true; break; }
+    var p=pointOf(m)[0];
+    if(p===0) fail=true;
+    total+=p;
+  }
+  var box=document.getElementById('gpaResult');
+  box.style.display='block';
+  if(missing){ box.textContent='⚠️ মূল ৬টি বিষয়ের সবগুলোর নম্বর সঠিকভাবে বসাও (০–১০০)।'; return; }
+  var opt=document.getElementById('m7').value, bonus=0;
+  if(opt!==''){
+    var om=parseFloat(opt);
+    if(!isNaN(om)&&om>=0&&om<=100){ bonus=Math.max(0, pointOf(om)[0]-2); }
+  }
+  if(fail){ box.textContent='দুঃখিত — কোনো মূল বিষয়ে F থাকায় GPA 0.00 (অকৃতকার্য)।'; return; }
+  var gpa=Math.min(5, (total+bonus)/6);
+  box.textContent='✅ তোমার GPA: '+gpa.toFixed(2)+' / 5.00'+(bonus>0 ? ' (চতুর্থ বিষয়ের বোনাস +'+bonus.toFixed(2)+'সহ)' : '');
+}
+function calcAge(){
+  var v=document.getElementById('dob').value, box=document.getElementById('ageResult');
+  box.style.display='block';
+  if(!v){ box.textContent='⚠️ আগে জন্মতারিখ বসাও।'; return; }
+  var dob=new Date(v), now=new Date();
+  if(dob>now){ box.textContent='⚠️ জন্মতারিখ আজকের তারিখের পরে হতে পারে না।'; return; }
+  var y=now.getFullYear()-dob.getFullYear(), mo=now.getMonth()-dob.getMonth(), d=now.getDate()-dob.getDate();
+  if(d<0){ mo--; d+=new Date(now.getFullYear(), now.getMonth(), 0).getDate(); }
+  if(mo<0){ y--; mo+=12; }
+  var days=Math.floor((now-dob)/86400000);
+  box.textContent='✅ তোমার বয়স: '+y+' বছর, '+mo+' মাস, '+d+' দিন (মোট '+days.toLocaleString('bn-BD')+' দিন)।';
+}
+function calcGrade(){
+  var v=document.getElementById('singleMark').value, box=document.getElementById('gradeResult');
+  box.style.display='block';
+  if(v===''){ box.textContent='⚠️ নম্বর বসাও।'; return; }
+  var m=parseFloat(v);
+  if(isNaN(m)||m<0||m>100){ box.textContent='⚠️ নম্বর ০–১০০-এর মধ্যে হতে হবে।'; return; }
+  var p=pointOf(m);
+  box.textContent='✅ '+m+' নম্বর = গ্রেড '+p[1]+' (পয়েন্ট '+p[0].toFixed(2)+')';
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>StudyMate BD — ফ্রি স্টাডি নোটস ও অনলাইন টুলস</title>
+<meta name="description" content="বাংলাদেশের SSC ও HSC ছাত্রদের জন্য ফ্রি বোর্ড প্রশ্ন বিশ্লেষণ, গুরুত্বপূর্ণ অধ্যায়ের তালিকা, GPA ক্যালকুলেটর ও বয়স ক্যালকুলেটর।">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#0f2a43;--teal:#0e7c66;--amber:#f2a81d;--bg:#f6f8f7;--card:#ffffff;--text:#1d2b33;--muted:#5b6b73;--line:#e2e9e6}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Hind Siliguri',system-ui,sans-serif;background:var(--bg);color:var(--text);line-height:1.65}
+a{color:var(--teal);text-decoration:none}
+header{background:var(--navy);color:#fff;position:sticky;top:0;z-index:50;box-shadow:0 2px 10px rgba(0,0,0,.15)}
+.nav{max-width:1080px;margin:auto;display:flex;align-items:center;justify-content:space-between;padding:12px 18px}
+.logo{font-size:1.35rem;font-weight:700;color:#fff}
+.logo span{color:var(--amber)}
+.nav nav a{color:#dfe9e4;margin-left:20px;font-weight:500}
+.nav nav a:hover,.nav nav a.active{color:var(--amber)}
+.hero{background:linear-gradient(135deg,var(--navy),var(--teal));color:#fff;padding:56px 18px 48px;text-align:center}
+.hero h1{font-size:2rem;line-height:1.35;margin-bottom:10px}
+.hero p{opacity:.92;max-width:640px;margin:auto}
+.hero .cta{margin-top:22px}
+.btn{display:inline-block;background:var(--amber);color:#221a04;font-weight:600;padding:11px 22px;border-radius:8px;margin:4px}
+.btn.ghost{background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.7)}
+.wrap{max-width:1080px;margin:auto;padding:28px 18px}
+h2.sec{font-size:1.4rem;margin:14px 0 16px;color:var(--navy)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px;box-shadow:0 1px 4px rgba(15,42,67,.05)}
+.card h3{color:var(--navy);margin-bottom:8px;font-size:1.12rem}
+.card p{color:var(--muted);font-size:.97rem}
+.card .go{font-weight:600;margin-top:10px;display:inline-block}
+.adslot{background:#eef1f0;border:1.5px dashed #b9c6c1;border-radius:10px;color:#7a8a84;text-align:center;padding:22px 10px;margin:26px 0;font-size:.9rem;letter-spacing:.04em}
+table{width:100%;border-collapse:collapse;background:#fff;border-radius:10px;overflow:hidden;border:1px solid var(--line)}
+th{background:var(--navy);color:#fff;text-align:left;padding:10px 12px;font-weight:600}
+td{padding:9px 12px;border-top:1px solid var(--line);vertical-align:top}
+tr:nth-child(even) td{background:#fbfcfb}
+.tag{display:inline-block;background:#e5f3ef;color:var(--teal);border-radius:20px;padding:1px 10px;font-size:.82rem;font-weight:600}
+.note{background:#fff7e6;border:1px solid #f3ddab;border-radius:10px;padding:14px 16px;margin:18px 0;font-size:.95rem}
+footer{background:var(--navy);color:#c8d6cf;margin-top:44px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:14px;justify-content:space-between;align-items:center}
+footer a{color:#e9f2ec;margin-right:16px}
+input,select{font-family:inherit;font-size:1rem;padding:9px 11px;border:1px solid #c4d2cc;border-radius:8px;width:100%}
+label{font-weight:500;display:block;margin-bottom:5px}
+.field{margin-bottom:14px}
+.calc-btn{background:var(--teal);color:#fff;border:none;font-weight:600;padding:11px 24px;border-radius:8px;cursor:pointer;font-family:inherit;font-size:1rem}
+.calc-btn:hover{background:#0a6353}
+.result{background:#e5f3ef;border:1px solid #bfe0d5;border-radius:10px;padding:14px 16px;margin-top:16px;font-weight:600;color:var(--navy);display:none}
+@media(max-width:640px){.hero h1{font-size:1.55rem}.nav nav a{margin-left:12px;font-size:.95rem}}
+</style>
+</head>
+<body>
+<header>
+  <div class="nav">
+    <a class="logo" href="index.html">Study<span>Mate</span> BD</a>
+    <nav>
+      <a href="index.html" class="active">হোম</a>
+      <a href="study.html">স্টাডি নোটস</a>
+      <a href="tools.html">টুলস</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <h1>SSC ও HSC প্রস্তুতির স্মার্ট সঙ্গী</h1>
+  <p>বিগত বছরের বোর্ড প্রশ্ন বিশ্লেষণ করে বাছাই করা সবচেয়ে গুরুত্বপূর্ণ অধ্যায়, সাথে ফ্রি GPA ও বয়স ক্যালকুলেটর — সব এক জায়গায়, সম্পূর্ণ ফ্রি।</p>
+  <div class="cta">
+    <a class="btn" href="study.html">গুরুত্বপূর্ণ অধ্যায় দেখো</a>
+    <a class="btn ghost" href="tools.html">ক্যালকুলেটর ব্যবহার করো</a>
+  </div>
+</section>
+
+<div class="wrap">
+  <div class="adslot">বিজ্ঞাপন · ADVERTISEMENT</div>
+
+  <h2 class="sec">📚 স্টাডি নোটস</h2>
+  <div class="grid">
+    <div class="card">
+      <h3>HSC পদার্থবিজ্ঞান: প্রায় নিশ্চিত অধ্যায়</h3>
+      <p>বোর্ড আর্কাইভের ১,১৪০টি CQ গুনে দেখা গেছে — ভেক্টর, নিউটনীয় বলবিদ্যা ও আদর্শ গ্যাস থেকে এসেছে সবচেয়ে বেশি প্রশ্ন। কোন অধ্যায় আগে পড়বে, তালিকা এখানে।</p>
+      <a class="go" href="study.html#hsc-physics">তালিকা দেখো →</a>
+    </div>
+    <div class="card">
+      <h3>HSC ICT: মাত্র ৩ অধ্যায়ে অর্ধেকের বেশি CQ</h3>
+      <p>সংখ্যা পদ্ধতি, প্রোগ্রামিং ও নেটওয়ার্কিং — এই তিন অধ্যায় মিলিয়ে আসে ৮টি CQ-র মধ্যে গড়ে ৫.৭টি। স্মার্ট প্রস্তুতির রোডম্যাপ।</p>
+      <a class="go" href="study.html#hsc-ict">বিস্তারিত →</a>
+    </div>
+    <div class="card">
+      <h3>SSC উচ্চতর গণিত: যা অনেকেই জানে না</h3>
+      <p>উচ্চতর গণিতে MCQ ৩০টি নয়, ২৫টি — আর শুধু স্থানাঙ্ক জ্যামিতি থেকেই আসে ২ সেট CQ। SSC বিজ্ঞানের আরও যাচাইকৃত তথ্য এক পেজে।</p>
+      <a class="go" href="study.html#ssc">তথ্যগুলো দেখো →</a>
+    </div>
+  </div>
+
+  <h2 class="sec" style="margin-top:34px">🧮 ফ্রি অনলাইন টুলস</h2>
+  <div class="grid">
+    <div class="card">
+      <h3>GPA ক্যালকুলেটর</h3>
+      <p>বিষয়ভিত্তিক নম্বর বসালেই বোর্ডের নিয়মে তোমার GPA বের হয়ে যাবে — চতুর্থ বিষয়ের বোনাস পয়েন্টসহ।</p>
+      <a class="go" href="tools.html#gpa">হিসাব করো →</a>
+    </div>
+    <div class="card">
+      <h3>বয়স ক্যালকুলেটর</h3>
+      <p>জন্মতারিখ দিলে সঠিক বয়স — বছর, মাস, দিনে। চাকরির আবেদন ও ভর্তির ফরমের জন্য খুব দরকারি।</p>
+      <a class="go" href="tools.html#age">হিসাব করো →</a>
+    </div>
+    <div class="card">
+      <h3>নম্বর → গ্রেড রূপান্তর</h3>
+      <p>কোনো বিষয়ে পাওয়া নম্বর থেকে সাথে সাথে লেটার গ্রেড ও গ্রেড পয়েন্ট জেনে নাও।</p>
+      <a class="go" href="tools.html#grade">দেখে নাও →</a>
+    </div>
+  </div>
+
+  <div class="adslot">বিজ্ঞাপন · ADVERTISEMENT</div>
+
+  <div class="note">📌 <strong>আমাদের পদ্ধতি:</strong> এই সাইটের স্টাডি তালিকাগুলো অনুমান নয় — SSC-র শেষ ৫ বছর ও HSC-র শেষ ১০ বছরের বোর্ড প্রশ্ন অধ্যায় অনুযায়ী গুনে তৈরি। যেখানে তথ্য শিক্ষকদের ঐকমত্য-ভিত্তিক, সেখানে তা স্পষ্টভাবে বলা আছে।</div>
+</div>
+
+<footer>
+  <div class="wrap">
+    <div>© 2026 StudyMate BD — ছাত্রদের জন্য ভালোবাসা দিয়ে তৈরি।</div>
+    <div>
+      <a href="privacy.html">Privacy Policy</a>
+      <a href="study.html">স্টাডি নোটস</a>
+      <a href="tools.html">টুলস</a>
+    </div>
+  </div>
+</footer>
+</body>
+</html>
