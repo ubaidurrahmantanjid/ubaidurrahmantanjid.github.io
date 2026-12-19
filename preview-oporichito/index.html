@@ -17,6 +17,13 @@
   #pickCount { color:#22c55e; }
   .hint { color:#94a3b8; margin:0 0 8px; font-size:14px; }
   .groupTitle { font-size:18px; margin:18px 0 8px; color:#f8fafc; }
+  .accordion { margin-top:12px; border:1px solid #334155; border-radius:14px; overflow:hidden; }
+  .accHead { display:flex; align-items:center; gap:8px; width:100%; min-height:56px; text-align:left; background:#0f172a; color:#f8fafc; border-radius:0; padding:14px 16px; font-size:17px; }
+  .accHead .accName { flex:1; min-width:0; }
+  .accBadge { color:#22c55e; font-size:14px; font-weight:700; white-space:nowrap; }
+  .accArrow { color:#94a3b8; font-size:18px; flex:0 0 auto; }
+  .accPanel { padding:12px 14px 16px; }
+  .accPanel .hint { margin:0 0 10px; }
   .chips { display:flex; flex-wrap:wrap; gap:8px; }
   .chip { display:inline-flex; align-items:center; gap:7px; border:1px solid #475569; background:#0f172a; color:#e2e8f0; border-radius:999px; padding:9px 13px; cursor:pointer; line-height:1.35; }
   .chip input { width:18px; height:18px; margin:0; accent-color:#22c55e; }
@@ -81,15 +88,27 @@
 
     <p class="pick">কমপক্ষে ৩টা, সর্বোচ্চ ৬টা প্রতিষ্ঠান সিলেক্ট করো <span id="pickCount">(০/৬)</span></p>
     <p class="hint" id="pickHint">আরও ৩টা সিলেক্ট করলেই শুরু করা যাবে।</p>
-    <h2 class="groupTitle">🎓 বিশ্ববিদ্যালয়</h2>
-    <div class="chips" id="universityOptions">
-        <label class="chip"><input type="checkbox" class="inst" data-category="university" value="bau"><span>বাংলাদেশ কৃষি বিশ্ববিদ্যালয়</span></label>
-        <label class="chip"><input type="checkbox" class="inst" data-category="university" value="jkkniu"><span>জাতীয় কবি কাজী নজরুল ইসলাম বিশ্ববিদ্যালয়</span></label>
-        <label class="chip"><input type="checkbox" class="inst" data-category="university" value="mmc"><span>ময়মনসিংহ মেডিকেল কলেজ</span></label>
-        <label class="chip"><input type="checkbox" class="inst" data-category="university" value="cbmc"><span>কমিউনিটি বেজড মেডিকেল কলেজ, বাংলাদেশ</span></label>
-        <label class="chip"><input type="checkbox" class="inst" data-category="university" value="mec"><span>ময়মনসিংহ ইঞ্জিনিয়ারিং কলেজ</span></label>
+    <div class="accordion" data-section="school">
+      <button type="button" class="accHead" aria-expanded="false" aria-controls="schoolPanel"><span class="accName">🏫 স্কুল (পুরনো স্কুল, প্রাক্তন ছাত্রছাত্রী, ১৮+)</span><span class="accBadge" id="badge-school"></span><span class="accArrow">▾</span></button>
+      <div class="accPanel hidden" id="schoolPanel">
+        <p class="hint">শুধু প্রাপ্তবয়স্করা নিজের পুরনো স্কুল সিলেক্ট করবে। বর্তমান স্কুলশিক্ষার্থীদের জন্য নয়।</p>
+    <div class="chips" id="schoolOptions">
+        <label class="chip"><input type="checkbox" class="inst" data-category="school" value="mymensingh-zilla-school"><span>ময়মনসিংহ জিলা স্কুল</span></label>
+        <label class="chip"><input type="checkbox" class="inst" data-category="school" value="bidyamoyee-govt-girls-school"><span>বিদ্যাময়ী সরকারি বালিকা উচ্চ বিদ্যালয়</span></label>
+        <label class="chip"><input type="checkbox" class="inst" data-category="school" value="govt-laboratory-high-school"><span>গভর্নমেন্ট ল্যাবরেটরী হাই স্কুল</span></label>
+        <label class="chip"><input type="checkbox" class="inst" data-category="school" value="mukul-niketan-high-school"><span>মুকুল নিকেতন উচ্চ বিদ্যালয়</span></label>
+        <label class="chip"><input type="checkbox" class="inst" data-category="school" value="muslim-girls-high-school"><span>মুসলিম বালিকা উচ্চ বিদ্যালয়</span></label>
+        <label class="chip"><input type="checkbox" class="inst" data-category="school" value="radhasundari-girls-high-school"><span>রাধাসুন্দরী উচ্চ বালিকা বিদ্যালয়</span></label>
+        <label class="chip"><input type="checkbox" class="inst" data-category="school" value="cantonment-board-high-school"><span>ক্যান্টনমেন্ট বোর্ড উচ্চ বিদ্যালয়</span></label>
+        <label class="chip"><input type="checkbox" class="inst" data-category="school" value="zila-parishad-high-school"><span>জেলা পরিষদ হাই স্কুল</span></label>
+        <label class="chip"><input type="checkbox" class="inst" data-category="school" value="mymensingh-boys-model-school"><span>ময়মনসিংহ বয়েজ মডেল স্কুল</span></label>
+        <label class="chip"><input type="checkbox" class="inst" data-category="school" value="other-school-mymensingh"><span>অন্যান্য স্কুল (ময়মনসিংহ)</span></label>
     </div>
-    <h2 class="groupTitle">📚 কলেজ</h2>
+      </div>
+    </div>
+    <div class="accordion" data-section="college">
+      <button type="button" class="accHead" aria-expanded="false" aria-controls="collegePanel"><span class="accName">📚 কলেজ</span><span class="accBadge" id="badge-college"></span><span class="accArrow">▾</span></button>
+      <div class="accPanel hidden" id="collegePanel">
     <div class="chips" id="collegeOptions">
         <label class="chip"><input type="checkbox" class="inst" data-category="college" value="ananda-mohan"><span>সরকারি আনন্দ মোহন কলেজ</span></label>
         <label class="chip"><input type="checkbox" class="inst" data-category="college" value="muminunnisa"><span>সরকারি মুমিনুন্নিসা মহিলা কলেজ</span></label>
@@ -108,19 +127,19 @@
         <label class="chip"><input type="checkbox" class="inst" data-category="college" value="momenshahi-law"><span>মোমেনশাহী ল কলেজ</span></label>
         <label class="chip"><input type="checkbox" class="inst" data-category="college" value="other-mymensingh"><span>অন্যান্য প্রতিষ্ঠান (ময়মনসিংহ)</span></label>
     </div>
-    <h2 class="groupTitle">🏫 পুরনো স্কুল (প্রাক্তন ছাত্রছাত্রী, ১৮+)</h2>
-    <p class="hint">শুধু প্রাপ্তবয়স্করা নিজের পুরনো স্কুল সিলেক্ট করবে। বর্তমান স্কুলশিক্ষার্থীদের জন্য নয়।</p>
-    <div class="chips" id="schoolOptions">
-        <label class="chip"><input type="checkbox" class="inst" data-category="school" value="mymensingh-zilla-school"><span>ময়মনসিংহ জিলা স্কুল</span></label>
-        <label class="chip"><input type="checkbox" class="inst" data-category="school" value="bidyamoyee-govt-girls-school"><span>বিদ্যাময়ী সরকারি বালিকা উচ্চ বিদ্যালয়</span></label>
-        <label class="chip"><input type="checkbox" class="inst" data-category="school" value="govt-laboratory-high-school"><span>গভর্নমেন্ট ল্যাবরেটরী হাই স্কুল</span></label>
-        <label class="chip"><input type="checkbox" class="inst" data-category="school" value="mukul-niketan-high-school"><span>মুকুল নিকেতন উচ্চ বিদ্যালয়</span></label>
-        <label class="chip"><input type="checkbox" class="inst" data-category="school" value="muslim-girls-high-school"><span>মুসলিম বালিকা উচ্চ বিদ্যালয়</span></label>
-        <label class="chip"><input type="checkbox" class="inst" data-category="school" value="radhasundari-girls-high-school"><span>রাধাসুন্দরী উচ্চ বালিকা বিদ্যালয়</span></label>
-        <label class="chip"><input type="checkbox" class="inst" data-category="school" value="cantonment-board-high-school"><span>ক্যান্টনমেন্ট বোর্ড উচ্চ বিদ্যালয়</span></label>
-        <label class="chip"><input type="checkbox" class="inst" data-category="school" value="zila-parishad-high-school"><span>জেলা পরিষদ হাই স্কুল</span></label>
-        <label class="chip"><input type="checkbox" class="inst" data-category="school" value="mymensingh-boys-model-school"><span>ময়মনসিংহ বয়েজ মডেল স্কুল</span></label>
-        <label class="chip"><input type="checkbox" class="inst" data-category="school" value="other-school-mymensingh"><span>অন্যান্য স্কুল (ময়মনসিংহ)</span></label>
+      </div>
+    </div>
+    <div class="accordion" data-section="university">
+      <button type="button" class="accHead" aria-expanded="false" aria-controls="universityPanel"><span class="accName">🎓 বিশ্ববিদ্যালয়</span><span class="accBadge" id="badge-university"></span><span class="accArrow">▾</span></button>
+      <div class="accPanel hidden" id="universityPanel">
+    <div class="chips" id="universityOptions">
+        <label class="chip"><input type="checkbox" class="inst" data-category="university" value="bau"><span>বাংলাদেশ কৃষি বিশ্ববিদ্যালয়</span></label>
+        <label class="chip"><input type="checkbox" class="inst" data-category="university" value="jkkniu"><span>জাতীয় কবি কাজী নজরুল ইসলাম বিশ্ববিদ্যালয়</span></label>
+        <label class="chip"><input type="checkbox" class="inst" data-category="university" value="mmc"><span>ময়মনসিংহ মেডিকেল কলেজ</span></label>
+        <label class="chip"><input type="checkbox" class="inst" data-category="university" value="cbmc"><span>কমিউনিটি বেজড মেডিকেল কলেজ, বাংলাদেশ</span></label>
+        <label class="chip"><input type="checkbox" class="inst" data-category="university" value="mec"><span>ময়মনসিংহ ইঞ্জিনিয়ারিং কলেজ</span></label>
+    </div>
+      </div>
     </div>
     <label class="gate">
       <input type="checkbox" id="agree">
@@ -291,6 +310,11 @@
   function refreshPick() {
     var n = selectedInstitutions().length;
     $('pickCount').textContent = '(' + BN[n] + '/৬)';
+    ['school', 'college', 'university'].forEach(function (cat) {
+      var c = document.querySelectorAll('.inst[data-category="' + cat + '"]:checked').length;
+      var badge = $('badge-' + cat);
+      if (badge) badge.textContent = c ? '(' + BN[c] + 'টা সিলেক্ট)' : '';
+    });
     $('pickHint').textContent = n < 3
       ? 'আরও ' + BN[3 - n] + 'টা সিলেক্ট করলেই শুরু করা যাবে।'
       : (n >= 6 ? 'সর্বোচ্চ ৬টা হয়ে গেছে। অন্য একটা নিতে হলে আগে একটা বাদ দাও।' : 'ঠিক আছে! চাইলে আরও ' + BN[6 - n] + 'টা পর্যন্ত সিলেক্ট করতে পারো।');
@@ -372,6 +396,16 @@
       applyState(r.data); startPolling();
     });
   }
+  document.querySelectorAll('.accHead').forEach(function (head) {
+    head.addEventListener('click', function () {
+      var panel = $(head.getAttribute('aria-controls'));
+      var open = panel.classList.contains('hidden');
+      panel.classList.toggle('hidden', !open);
+      head.setAttribute('aria-expanded', open ? 'true' : 'false');
+      var arrow = head.querySelector('.accArrow');
+      if (arrow) arrow.textContent = open ? '▴' : '▾';
+    });
+  });
   function refreshStart() {
     var n = selectedInstitutions().length; $('start').disabled = !($('agree').checked && n >= 3 && n <= 6);
   }
