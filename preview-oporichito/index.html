@@ -12,13 +12,25 @@
   .sub { color:#94a3b8; margin:0 0 16px; }
   .card { background:#1e293b; border:1px solid #334155; border-radius:16px; padding:18px; }
   .card li { margin:8px 0; line-height:1.5; }
-  /* Landing: fits one phone screen, no scroll */
+  /* First page: 100dvh column — name, Continue, 18+ tick, then Vibe Match
+     fills the remaining space; open accordion scrolls internally. */
   #landing { height:calc(100dvh - 32px); display:flex; flex-direction:column; text-align:center; }
-  #landing .top { padding-top:6dvh; }
-  #landing h1 { font-size:34px; }
-  #landing .sub { margin-bottom:10px; }
-  #landing .mid { flex:1; display:flex; flex-direction:column; justify-content:center; gap:14px; }
-  #continueBtn { font-size:20px; padding:18px 16px; border-radius:16px; }
+  .landingTop { flex:0 0 auto; display:flex; flex-direction:column; }
+  #vibe { flex:1 1 auto; min-height:0; display:flex; flex-direction:column; text-align:left; margin-top:8px; padding:14px; }
+  #vibe h2 { margin:0 0 4px; font-size:22px; flex:0 0 auto; }
+  #vibe .hint, #vibe .pick { flex:0 0 auto; }
+  #selectedSummary { flex:0 1 auto; max-height:76px; overflow-y:auto; }
+  #accordions { flex:1 1 auto; min-height:0; display:flex; flex-direction:column; gap:8px; margin-top:10px; }
+  #accordions .accordion { margin-top:0; flex:0 0 auto; display:flex; flex-direction:column; }
+  #accordions .accordion.open { flex:1 1 auto; min-height:0; }
+  #accordions .accHead { flex:0 0 auto; min-height:50px; padding:11px 14px; }
+  #accordions .accPanel { flex:1 1 auto; min-height:0; overflow-y:auto; -webkit-overflow-scrolling:touch; }
+  #landing .top { padding-top:2dvh; }
+  #landing h1 { font-size:30px; }
+  #landing .sub { margin-bottom:8px; font-size:15px; }
+  #landing .mid { display:flex; flex-direction:column; gap:4px; }
+  #continueBtn { font-size:20px; padding:16px 16px; border-radius:16px; }
+  #landing .rules { flex:0 0 auto; padding-top:8px; }
   #landing .rules { text-align:left; font-size:13px; color:#94a3b8; line-height:1.55; }
   #landing details { text-align:left; font-size:13px; color:#94a3b8; }
   #landing summary { cursor:pointer; color:#cbd5e1; font-weight:700; padding:6px 0; }
@@ -99,9 +111,10 @@
 
   <!-- First page: fits one phone screen, no scrolling -->
   <section id="landing">
+   <div class="landingTop">
     <div class="top">
       <h1>🫂 Oporichito — ময়মনসিংহ</h1>
-      <p class="sub">নিজের কলেজ/বিশ্ববিদ্যালয় বা পুরনো স্কুলের বন্ধুদের সঙ্গে অপরিচিত আড্ডা। অ্যাকাউন্ট লাগবে না।</p>
+      <p class="sub">ময়মনসিংহের একজন অপরিচিতের সঙ্গে বন্ধুত্বপূর্ণ আড্ডা। অ্যাকাউন্ট লাগবে না।</p>
       <div id="demoBanner"><p style="background:#713f12;border:1px solid #eab308;color:#fef9c3;border-radius:12px;padding:8px 12px;margin:0;line-height:1.45;font-size:14px">🧪 <strong>ওয়েব ডেমো</strong> — অপর পাশে ডেমো পার্টনার; আসল ম্যাচিংয়ের জন্য হোস্টিং লাগবে।</p></div>
     </div>
     <div class="mid">
@@ -111,29 +124,18 @@
         <span>আমার বয়স <strong>১৮ বছর বা তার বেশি</strong> এবং আমি নিয়মগুলো মেনে চলতে রাজি আছি।</span>
       </label>
     </div>
-    <div class="rules">
-      শুধু বন্ধুত্বপূর্ণ আড্ডা। বর্তমান স্কুলশিক্ষার্থীরা এই সাইট ব্যবহার করতে পারবে না — পুরনো স্কুলের অপশন শুধু প্রাপ্তবয়স্ক প্রাক্তনদের জন্য।
-      <details>
-        <summary>নিয়মগুলো দেখো</summary>
-        <ul>
-          <li>হয়রানি, হুমকি, ঘৃণামূলক কথা ও যৌন কনটেন্ট সম্পূর্ণ নিষেধ।</li>
-          <li>ফোন নম্বর, লিংক, সোশ্যাল মিডিয়ার নাম/হ্যান্ডেল শেয়ার করা যাবে না।</li>
-          <li>আসল নাম, ক্লাস, সেকশন, রোল, SSC সাল, ঠিকানা বা ছবি দিও না।</li>
-          <li>খারাপ আচরণে চ্যাটের ⋮ মেনু থেকে রিপোর্ট/ব্লক করো।</li>
-          <li>চ্যাট শেষ হলেই মেসেজ মুছে যায়; সার্ভারে সংরক্ষণ হয় না।</li>
-        </ul>
-      </details>
-    </div>
-  </section>
+   </div>
 
-  <!-- Institution selection page -->
-  <section id="home" class="card hidden">
-    <button id="backBtn" class="backBtn" type="button">← ফিরে যাও</button>
-    <p class="pick">কমপক্ষে ৩টা, সর্বোচ্চ ৬টা প্রতিষ্ঠান সিলেক্ট করো <span id="pickCount">(০/৬)</span></p>
+   <!-- Vibe Match: optional, bottom of first page -->
+   <div id="vibe" class="card">
+    <h2>✨ Vibe Match <span style="font-size:15px;color:#94a3b8">(ঐচ্ছিক)</span></h2>
+    <p class="hint">চাইলে নিজের স্কুল/কলেজ/বিশ্ববিদ্যালয় সিলেক্ট করো, একই প্রতিষ্ঠানের কারো সঙ্গে আগে ম্যাচ হবে; না চাইলে স্কিপ করে সরাসরি উপরে <strong>কন্টিনিউ</strong> চাপো।</p>
+    <p class="pick">স্কিপ (০টা) অথবা ৩–৬টা প্রতিষ্ঠান সিলেক্ট করো <span id="pickCount">(০/৬)</span></p>
     <p class="hint" id="pickHint">তালিকা লোড হচ্ছে…</p>
     <div id="selectedSummary" aria-label="সিলেক্ট করা প্রতিষ্ঠান"></div>
-    <p class="hint">স্কুল/কলেজ/বিশ্ববিদ্যালয়ে চাপ দিলে তালিকা খুলবে। ভিতরে <strong>ফিল্টার</strong> দিয়ে উপজেলা (থানা) বেছে নিলে শুধু ওই উপজেলার প্রতিষ্ঠান দেখাবে, আর নাম দিয়ে খুঁজতেও পারবে। প্রথমে মিল থাকা প্রতিষ্ঠানের কাউকে খোঁজা হবে; ১০ সেকেন্ডে না পেলে ময়মনসিংহের অন্য কারো সঙ্গে জোড়া লাগবে।</p>
+    <p class="hint">ভিতরে <strong>ফিল্টার</strong> (উপজেলা) আর নাম সার্চ আছে। মিল না পেলে ১০ সেকেন্ড পর ময়মনসিংহের অন্য কারো সঙ্গে জোড়া লাগবে।</p>
 
+    <div id="accordions">
     <div class="accordion" data-section="school">
       <button type="button" class="accHead" aria-expanded="false" aria-controls="schoolPanel"><span class="accName">🏫 স্কুল (পুরনো স্কুল, প্রাক্তন ছাত্রছাত্রী, ১৮+)</span><span class="accBadge" id="badge-school"></span><span class="accArrow">▾</span></button>
       <div class="accPanel hidden" id="schoolPanel">
@@ -174,7 +176,20 @@
       </div>
     </div>
 
-    <button id="start" class="primary" disabled style="margin-top:16px">আড্ডা শুরু করো</button>
+   </div>
+    <div class="rules">
+      শুধু বন্ধুত্বপূর্ণ আড্ডা। বর্তমান স্কুলশিক্ষার্থীরা এই সাইট ব্যবহার করতে পারবে না — পুরনো স্কুলের অপশন শুধু প্রাপ্তবয়স্ক প্রাক্তনদের জন্য।
+      <details>
+        <summary>নিয়মগুলো দেখো</summary>
+        <ul>
+          <li>হয়রানি, হুমকি, ঘৃণামূলক কথা ও যৌন কনটেন্ট সম্পূর্ণ নিষেধ।</li>
+          <li>ফোন নম্বর, লিংক, সোশ্যাল মিডিয়ার নাম/হ্যান্ডেল শেয়ার করা যাবে না।</li>
+          <li>আসল নাম, ক্লাস, সেকশন, রোল, SSC সাল, ঠিকানা বা ছবি দিও না।</li>
+          <li>খারাপ আচরণে চ্যাটের ⋮ মেনু থেকে রিপোর্ট/ব্লক করো।</li>
+          <li>চ্যাট শেষ হলেই মেসেজ মুছে যায়; সার্ভারে সংরক্ষণ হয় না।</li>
+        </ul>
+      </details>
+    </div>
   </section>
 
   <section id="waiting" class="hidden">
@@ -223,7 +238,7 @@ window.__INSTITUTIONS__ = {"u":["ময়মনসিংহ সদর","ত্�
   var state = 'idle';
   var institutions = [], commonName = '', matchAt = 0, inbox = [], replyIdx = 0, greetIdx = 0, greeted = false;
   var greetings = [
-    'হ্যালো! আমি ডেমো পার্টনার 😊 তুমি কোন প্রতিষ্ঠান সিলেক্ট করলে?',
+    'হ্যালো! আমি ডেমো পার্টনার 😊 কেমন আছো?',
     'হাই! আবার নতুন ডেমো পার্টনার এসেছে। কেমন আছো?',
     'হ্যালো হ্যালো! ডেমো আড্ডা শুরু হোক। আজ ক্যাম্পাসে গিয়েছিলে?'
   ];
@@ -259,7 +274,7 @@ window.__INSTITUTIONS__ = {"u":["ময়মনসিংহ সদর","ত্�
   function status(extra) {
     maybeMatch();
     var o = { state: state, matched: state === 'matched', partnerLeft: false };
-    if (o.matched) { o.matchType = 'same'; o.commonInstitution = commonName; }
+    if (o.matched) { o.matchType = institutions.length ? 'same' : 'other'; o.commonInstitution = institutions.length ? commonName : null; }
     if (extra) for (var k in extra) o[k] = extra[k];
     return o;
   }
@@ -284,9 +299,9 @@ window.__INSTITUTIONS__ = {"u":["ময়মনসিংহ সদর","ত্�
     switch (path) {
       case '/api/join': {
         var list = body.institutions;
-        if (!Array.isArray(list) || list.length < 3 || list.length > 6)
-          return respond(400, { error: 'কমপক্ষে ৩টা, সর্বোচ্চ ৬টা প্রতিষ্ঠান সিলেক্ট করো।' });
-        institutions = list; commonName = nameOf(list[0]);
+        if (!Array.isArray(list) || list.length === 1 || list.length === 2 || list.length > 6)
+          return respond(400, { error: 'হয় স্কিপ করো (০টা), নয়তো কমপক্ষে ৩টা সিলেক্ট করো।' });
+        institutions = list; commonName = list.length ? nameOf(list[0]) : '';
         return respond(200, queue());
       }
       case '/api/poll': {
@@ -423,7 +438,8 @@ window.__INSTITUTIONS__ = {"u":["ময়মনসিংহ সদর","ত্�
       if (badge) badge.textContent = c ? '(' + bnNum(c) + 'টা সিলেক্ট)' : '';
     });
     $('pickHint').textContent = !ITEMS.length ? 'তালিকা লোড হচ্ছে…'
-      : n < 3 ? 'আরও ' + bnNum(3 - n) + 'টা সিলেক্ট করলেই শুরু করা যাবে।'
+      : n === 0 ? 'স্কিপ করা আছে — সরাসরি কন্টিনিউ চাপলেই আড্ডা শুরু হবে।'
+      : n < 3 ? 'হয় স্কিপ করো (০টা), নয়তো কমপক্ষে ৩টা সিলেক্ট করো।'
       : n >= 6 ? 'সর্বোচ্চ ৬টা হয়ে গেছে। অন্য একটা নিতে হলে আগে একটা বাদ দাও।'
       : 'ঠিক আছে! চাইলে আরও ' + bnNum(6 - n) + 'টা পর্যন্ত সিলেক্ট করতে পারো।';
     // Selected summary chips (visible even when filtered out / collapsed)
@@ -448,8 +464,7 @@ window.__INSTITUTIONS__ = {"u":["ময়মনসিংহ সদর","ত্�
   }
   function refreshStart() {
     var n = selected.size;
-    $('start').disabled = !($('agree').checked && n >= 3 && n <= 6);
-    $('continueBtn').disabled = !$('agree').checked;
+    $('continueBtn').disabled = !($('agree').checked && (n === 0 || (n >= 3 && n <= 6)));
   }
   function loadData(data) {
     UPAZILAS = data.u || []; ITEMS = data.i || []; BY_ID = {};
@@ -468,7 +483,7 @@ window.__INSTITUTIONS__ = {"u":["ময়মনসিংহ সদর","ত্�
 
   /* ---------- Pages / chat ---------- */
   function show(name) {
-    ['landing', 'home', 'waiting', 'chat'].forEach(function (n) { $(n).classList.toggle('hidden', n !== name); });
+    ['landing', 'waiting', 'chat'].forEach(function (n) { $(n).classList.toggle('hidden', n !== name); });
     $('pageFooter').classList.toggle('hidden', name === 'landing');
   }
   function sys(text) {
@@ -493,7 +508,9 @@ window.__INSTITUTIONS__ = {"u":["ময়মনসিংহ সদর","ত্�
     waitDeadline = Date.now() + Math.max(0, fallbackMs - alreadyWaited);
     function tick() {
       var left = Math.ceil((waitDeadline - Date.now()) / 1000);
-      $('status').textContent = left > 0
+      $('status').textContent = selected.size === 0
+        ? 'ময়মনসিংহের একজন অপরিচিতকে খোঁজা হচ্ছে…'
+        : left > 0
         ? 'প্রথমে তোমার সিলেক্ট করা প্রতিষ্ঠানের সঙ্গে মিল থাকা কাউকে খোঁজা হচ্ছে… আর ' + left + ' সেকেন্ড, তারপর ময়মনসিংহের অন্য সবাইকেও খোঁজা হবে।'
         : 'মিল থাকা প্রতিষ্ঠানে কাউকে পাওয়া যায়নি এখনো — এখন ময়মনসিংহের অন্য কারো সঙ্গেও জোড়া লাগতে পারে…';
     }
@@ -507,10 +524,10 @@ window.__INSTITUTIONS__ = {"u":["ময়মনসিংহ সদর","ত্�
         inChat = true; $('messages').innerHTML = ''; show('chat'); closeMenu(); closeNextModal();
         $('chatStatus').textContent = data.matchType === 'same'
           ? '✅ মিলেছে: ' + (data.commonInstitution || 'একটি প্রতিষ্ঠান')
-          : '✅ ময়মনসিংহের অন্য একজন অপরিচিত';
+          : '✅ ময়মনসিংহের একজন অপরিচিত';
         sys(data.matchType === 'same'
           ? 'দুজনেরই সিলেক্ট করা ' + (data.commonInstitution || 'একটি প্রতিষ্ঠান') + ' মিলেছে — এমন একজন অপরিচিতের সঙ্গে যুক্ত হয়েছ। হ্যালো বলো!'
-          : 'ময়মনসিংহের অন্য একজন অপরিচিতের সঙ্গে যুক্ত হয়েছ। হ্যালো বলো!');
+          : 'ময়মনসিংহের একজন অপরিচিতের সঙ্গে যুক্ত হয়েছ। হ্যালো বলো!');
         $('text').focus();
       }
     } else if (data.state === 'waiting') {
@@ -524,7 +541,7 @@ window.__INSTITUTIONS__ = {"u":["ময়মনসিংহ সদর","ত্�
         var d = r.data;
         (d.messages || []).forEach(function (m) { bubble(m.text, 'stranger'); });
         if (d.partnerLeft) {
-          inChat = false; stopWaitTimer(); closeMenu(); closeNextModal(); show('home'); sys('অপরজন চ্যাট ছেড়ে গেছে।');
+          inChat = false; stopWaitTimer(); closeMenu(); closeNextModal(); show('landing'); sys('অপরজন চ্যাট ছেড়ে গেছে।');
           alert('অপরজন চ্যাট ছেড়ে গেছে। চাইলে আবার আড্ডা শুরু করতে পারো।');
           return;
         }
@@ -534,25 +551,25 @@ window.__INSTITUTIONS__ = {"u":["ময়মনসিংহ সদর","ত্�
   }
   function join() {
     var institutions = Array.from(selected);
-    if (institutions.length < 3 || institutions.length > 6) { alert('কমপক্ষে ৩টা, সর্বোচ্চ ৬টা প্রতিষ্ঠান সিলেক্ট করো।'); return; }
+    if (institutions.length === 1 || institutions.length === 2 || institutions.length > 6) { alert('হয় স্কিপ করো (০টা), নয়তো কমপক্ষে ৩টা সিলেক্ট করো।'); return; }
     sessionStorage.setItem('oporichito-institutions', JSON.stringify(institutions));
     enterWaiting(null);
     api('/api/join', { institutions: institutions }).then(function (r) {
-      if (!r.ok) { stopWaitTimer(); show('home'); alert(r.data.error || 'শুরু করা যায়নি।'); return; }
+      if (!r.ok) { stopWaitTimer(); show('landing'); alert(r.data.error || 'শুরু করা যায়নি।'); return; }
       applyState(r.data); startPolling();
     });
   }
 
   /* ---------- Wiring ---------- */
   $('agree').addEventListener('change', refreshStart);
-  $('continueBtn').addEventListener('click', function () { if ($('agree').checked) show('home'); });
-  $('backBtn').addEventListener('click', function () { show('landing'); });
+  $('continueBtn').addEventListener('click', function () { if ($('agree').checked) show('landing'); });
   document.querySelectorAll('.accHead').forEach(function (head) {
     head.addEventListener('click', function () {
       var sec = head.closest('.accordion').getAttribute('data-section');
       var panel = $(head.getAttribute('aria-controls'));
       var open = panel.classList.contains('hidden');
       panel.classList.toggle('hidden', !open);
+      head.closest('.accordion').classList.toggle('open', open);
       head.setAttribute('aria-expanded', open ? 'true' : 'false');
       var arrow = head.querySelector('.accArrow');
       if (arrow) arrow.textContent = open ? '▴' : '▾';
@@ -576,9 +593,8 @@ window.__INSTITUTIONS__ = {"u":["ময়মনসিংহ সদর","ত্�
     });
   });
   refreshPick();
-  $('start').addEventListener('click', join);
   $('cancelWait').addEventListener('click', function () {
-    api('/api/end').then(function () { inChat = false; stopWaitTimer(); show('home'); });
+    api('/api/end').then(function () { inChat = false; stopWaitTimer(); show('landing'); });
   });
   $('sendForm').addEventListener('submit', function (e) {
     e.preventDefault();
@@ -600,7 +616,7 @@ window.__INSTITUTIONS__ = {"u":["ময়মনসিংহ সদর","ত্�
   }
   function doEnd() {
     closeMenu(); closeNextModal();
-    api('/api/end').then(function () { inChat = false; stopWaitTimer(); show('home'); });
+    api('/api/end').then(function () { inChat = false; stopWaitTimer(); show('landing'); });
   }
   $('menuBtn').addEventListener('click', function (e) {
     e.stopPropagation();
