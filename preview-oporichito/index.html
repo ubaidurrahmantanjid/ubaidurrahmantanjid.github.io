@@ -12,38 +12,35 @@
   .sub { color:#94a3b8; margin:0 0 16px; }
   .card { background:#1e293b; border:1px solid #334155; border-radius:16px; padding:18px; }
   .card li { margin:8px 0; line-height:1.5; }
-  /* First page: 100dvh column — name, Continue, 18+ tick, then Vibe Match
-     fills the remaining space; open accordion scrolls internally. */
-  #landing { height:calc(100dvh - 32px); display:flex; flex-direction:column; text-align:center; }
-  .landingTop { flex:0 0 auto; display:flex; flex-direction:column; }
-  #vibe { flex:1 1 auto; min-height:0; display:flex; flex-direction:column; text-align:left; margin-top:8px; padding:14px; }
+  /* First page: simple normal flow. No fixed heights / flex squeeze —
+     that made text overlap the accordion headers on short phones.
+     Page may scroll a little; an open list scrolls inside its own panel. */
+  #landing { display:flex; flex-direction:column; text-align:center; }
+  .landingTop { display:flex; flex-direction:column; }
+  #vibe { display:flex; flex-direction:column; text-align:left; margin-top:4px; padding:14px; }
   #vibe h2 { margin:0; font-size:22px; }
-  .vibeHead { display:flex; align-items:center; gap:10px; flex:0 0 auto; margin-bottom:4px; }
+  .vibeHead { display:flex; align-items:center; gap:10px; margin-bottom:6px; }
   .vibeHead h2 { flex:1; min-width:0; }
   #skipBtn { flex:0 0 auto; background:#334155; color:#f8fafc; border:1px solid #64748b; padding:10px 14px; font-size:15px; }
   #skipBtn:active { background:#475569; }
   #skipHint { color:#fca5a5; font-weight:700; }
   label.gate.highlight { outline:2px solid #eab308; outline-offset:4px; border-radius:8px; }
-  .version { color:#64748b; font-size:12px; text-align:center; margin:6px 0 0; }
-  #vibe .hint, #vibe .pick { flex:0 0 auto; }
-  #selectedSummary { flex:0 1 auto; max-height:76px; overflow-y:auto; }
-  #accordions { flex:1 1 auto; min-height:0; display:flex; flex-direction:column; gap:8px; margin-top:10px; }
-  #accordions .accordion { margin-top:0; flex:0 0 auto; display:flex; flex-direction:column; }
-  #accordions .accordion.open { flex:1 1 auto; min-height:0; }
-  #accordions .accHead { flex:0 0 auto; min-height:50px; padding:11px 14px; }
-  #accordions .accPanel { flex:1 1 auto; min-height:0; overflow-y:auto; -webkit-overflow-scrolling:touch; }
-  #landing .top { padding-top:2dvh; }
-  #landing h1 { font-size:30px; }
-  #landing .sub { margin-bottom:8px; font-size:15px; }
-  #landing .mid { display:flex; flex-direction:column; gap:4px; }
-  #continueBtn { font-size:20px; padding:16px 16px; border-radius:16px; }
-  #landing .rules { flex:0 0 auto; padding-top:8px; }
-  #landing .rules { text-align:left; font-size:13px; color:#94a3b8; line-height:1.55; }
-  #landing details { text-align:left; font-size:13px; color:#94a3b8; }
-  #landing summary { cursor:pointer; color:#cbd5e1; font-weight:700; padding:6px 0; }
-  #landing details li { margin:4px 0; }
+  .version { color:#64748b; font-size:12px; text-align:center; margin:8px 0 0; }
+  #accordions { display:flex; flex-direction:column; gap:10px; margin-top:10px; }
+  #accordions .accordion { margin-top:0; }
+  #accordions .accHead { min-height:54px; padding:12px 14px; }
+  #accordions .accPanel { max-height:52dvh; overflow-y:auto; -webkit-overflow-scrolling:touch; }
+  #landing h1 { font-size:28px; margin-top:4px; }
+  #landing .sub { margin-bottom:10px; font-size:15px; }
+  #landing .mid { display:flex; flex-direction:column; gap:2px; }
+  #continueBtn { font-size:20px; padding:15px 16px; border-radius:16px; }
+  .rulesRow { text-align:center; margin-top:12px; }
+  #rulesBtn { background:transparent; color:#94a3b8; padding:8px 12px; font-size:14px; text-decoration:underline; }
+  #rulesModal .modal { text-align:left; max-height:82dvh; overflow-y:auto; }
+  #rulesModal li { margin:7px 0; line-height:1.5; color:#cbd5e1; }
+  #closeRules { background:#334155; color:#e2e8f0; }
   label.gate { display:flex; gap:10px; align-items:flex-start; margin:12px 0; line-height:1.5; cursor:pointer; text-align:left; }
-  .pick { margin:16px 0 4px; font-weight:700; }
+  .pick { margin:6px 0 2px; font-weight:700; }
   #pickCount { color:#22c55e; }
   .hint { color:#94a3b8; margin:0 0 8px; font-size:14px; }
   #selectedSummary { display:flex; flex-wrap:wrap; gap:8px; margin:8px 0 4px; }
@@ -121,7 +118,7 @@
    <div class="landingTop">
     <div class="top">
       <h1>🫂 Oporichito — ময়মনসিংহ</h1>
-      <p class="sub">ময়মনসিংহের একজন অপরিচিতের সঙ্গে বন্ধুত্বপূর্ণ আড্ডা। অ্যাকাউন্ট লাগবে না।</p>
+      <p class="sub">ময়মনসিংহের অপরিচিতের সঙ্গে আড্ডা।</p>
       <div id="demoBanner"><p style="background:#713f12;border:1px solid #eab308;color:#fef9c3;border-radius:12px;padding:8px 12px;margin:0;line-height:1.45;font-size:14px">🧪 <strong>ওয়েব ডেমো</strong> — অপর পাশে ডেমো পার্টনার; আসল ম্যাচিংয়ের জন্য হোস্টিং লাগবে।</p></div>
     </div>
     <div class="mid">
@@ -139,18 +136,16 @@
       <h2>✨ Vibe Match <span style="font-size:15px;color:#94a3b8">(ঐচ্ছিক)</span></h2>
       <button type="button" id="skipBtn">স্কিপ করো →</button>
     </div>
-    <p class="hint">চাইলে নিজের স্কুল/কলেজ/বিশ্ববিদ্যালয় সিলেক্ট করো, একই প্রতিষ্ঠানের কারো সঙ্গে আগে ম্যাচ হবে; না চাইলে <strong>স্কিপ করো</strong> বাটনে চাপ দিলেই সরাসরি আড্ডা শুরু হবে।</p>
+    <p class="hint">চাইলে ৩–৬টা প্রতিষ্ঠান সিলেক্ট করো, না চাইলে স্কিপ করো। <span id="pickCount">(০/৬)</span></p>
     <p class="hint hidden" id="skipHint" role="alert"></p>
-    <p class="pick">স্কিপ (০টা) অথবা ৩–৬টা প্রতিষ্ঠান সিলেক্ট করো <span id="pickCount">(০/৬)</span></p>
-    <p class="hint" id="pickHint">তালিকা লোড হচ্ছে…</p>
+    <p class="hint hidden" id="pickHint"></p>
     <div id="selectedSummary" aria-label="সিলেক্ট করা প্রতিষ্ঠান"></div>
-    <p class="hint">ভিতরে <strong>ফিল্টার</strong> (উপজেলা) আর নাম সার্চ আছে। মিল না পেলে ১০ সেকেন্ড পর ময়মনসিংহের অন্য কারো সঙ্গে জোড়া লাগবে।</p>
 
     <div id="accordions">
     <div class="accordion" data-section="school">
       <button type="button" class="accHead" aria-expanded="false" aria-controls="schoolPanel"><span class="accName">🏫 স্কুল (পুরনো স্কুল, প্রাক্তন ছাত্রছাত্রী, ১৮+)</span><span class="accBadge" id="badge-school"></span><span class="accArrow">▾</span></button>
       <div class="accPanel hidden" id="schoolPanel">
-        <p class="hint">শুধু প্রাপ্তবয়স্করা নিজের পুরনো স্কুল সিলেক্ট করবে। বর্তমান স্কুলশিক্ষার্থীরা এই সাইট ব্যবহার করতে পারবে না।</p>
+        <p class="hint">শুধু প্রাক্তন ছাত্রছাত্রীদের (১৮+) জন্য। বর্তমান স্কুলশিক্ষার্থীরা এই সাইট ব্যবহার করতে পারবে না।</p>
         <div class="filterRow">
           <button type="button" class="filterBtn" data-filter-btn="school">ফিল্টার: সব উপজেলা ▾</button>
           <input type="search" class="searchBox" data-search="school" placeholder="স্কুলের নাম খুঁজো…" aria-label="স্কুল খুঁজো">
@@ -188,20 +183,11 @@
     </div>
 
    </div>
-    <div class="rules">
-      শুধু বন্ধুত্বপূর্ণ আড্ডা। বর্তমান স্কুলশিক্ষার্থীরা এই সাইট ব্যবহার করতে পারবে না — পুরনো স্কুলের অপশন শুধু প্রাপ্তবয়স্ক প্রাক্তনদের জন্য।
-      <details>
-        <summary>নিয়মগুলো দেখো</summary>
-        <ul>
-          <li>হয়রানি, হুমকি, ঘৃণামূলক কথা ও যৌন কনটেন্ট সম্পূর্ণ নিষেধ।</li>
-          <li>ফোন নম্বর, লিংক, সোশ্যাল মিডিয়ার নাম/হ্যান্ডেল শেয়ার করা যাবে না।</li>
-          <li>আসল নাম, ক্লাস, সেকশন, রোল, SSC সাল, ঠিকানা বা ছবি দিও না।</li>
-          <li>খারাপ আচরণে চ্যাটের ⋮ মেনু থেকে রিপোর্ট/ব্লক করো।</li>
-          <li>চ্যাট শেষ হলেই মেসেজ মুছে যায়; সার্ভারে সংরক্ষণ হয় না।</li>
-        </ul>
-      </details>
-      <p class="version">ভার্সন ৪</p>
-    </div>
+   </div>
+   <div class="rulesRow">
+     <button type="button" id="rulesBtn">নিয়ম</button>
+     <p class="version">ভার্সন ৪</p>
+   </div>
   </section>
 
   <section id="waiting" class="hidden">
@@ -236,6 +222,21 @@
       <button id="confirmNext" type="button">হ্যাঁ, পরের জন</button>
       <button id="confirmEnd" type="button">চ্যাট শেষ করে বের হও</button>
       <button id="cancelNext" type="button">না, থাক</button>
+    </div>
+  </div>
+
+  <div id="rulesModal" class="modalBack hidden" role="dialog" aria-modal="true" aria-labelledby="rulesTitle">
+    <div class="modal">
+      <h2 id="rulesTitle">নিয়ম</h2>
+      <ul>
+        <li>শুধু বন্ধুত্বপূর্ণ আড্ডা। হয়রানি, হুমকি, ঘৃণামূলক কথা ও যৌন কনটেন্ট সম্পূর্ণ নিষেধ।</li>
+        <li>বর্তমান স্কুলশিক্ষার্থীরা এই সাইট ব্যবহার করতে পারবে না — পুরনো স্কুলের অপশন শুধু প্রাপ্তবয়স্ক প্রাক্তনদের জন্য।</li>
+        <li>ফোন নম্বর, লিংক, সোশ্যাল মিডিয়ার নাম/হ্যান্ডেল শেয়ার করা যাবে না।</li>
+        <li>আসল নাম, ক্লাস, সেকশন, রোল, SSC সাল, ঠিকানা বা ছবি দিও না।</li>
+        <li>খারাপ আচরণে চ্যাটের ⋮ মেনু থেকে রিপোর্ট/ব্লক করো।</li>
+        <li>চ্যাট শেষ হলেই মেসেজ মুছে যায়; সার্ভারে সংরক্ষণ হয় না।</li>
+      </ul>
+      <button id="closeRules" type="button">বন্ধ করো</button>
     </div>
   </div>
 
@@ -449,11 +450,13 @@ window.__INSTITUTIONS__ = {"u":["ময়মনসিংহ সদর","ত্�
       var badge = $('badge-' + sec);
       if (badge) badge.textContent = c ? '(' + bnNum(c) + 'টা সিলেক্ট)' : '';
     });
-    $('pickHint').textContent = !ITEMS.length ? 'তালিকা লোড হচ্ছে…'
-      : n === 0 ? 'স্কিপ করা আছে — সরাসরি কন্টিনিউ চাপলেই আড্ডা শুরু হবে।'
+    var hintText = !ITEMS.length ? 'তালিকা লোড হচ্ছে…'
+      : n === 0 ? ''
       : n < 3 ? 'হয় স্কিপ করো (০টা), নয়তো কমপক্ষে ৩টা সিলেক্ট করো।'
-      : n >= 6 ? 'সর্বোচ্চ ৬টা হয়ে গেছে। অন্য একটা নিতে হলে আগে একটা বাদ দাও।'
-      : 'ঠিক আছে! চাইলে আরও ' + bnNum(6 - n) + 'টা পর্যন্ত সিলেক্ট করতে পারো।';
+      : n >= 6 ? 'সর্বোচ্চ ৬টা হয়ে গেছে।'
+      : '';
+    $('pickHint').textContent = hintText;
+    $('pickHint').classList.toggle('hidden', !hintText);
     // Selected summary chips (visible even when filtered out / collapsed)
     var sum = $('selectedSummary'); sum.innerHTML = '';
     selected.forEach(function (x) {
@@ -603,6 +606,9 @@ window.__INSTITUTIONS__ = {"u":["ময়মনসিংহ সদর","ত্�
     $('gateLabel').scrollIntoView({ behavior: 'smooth', block: 'center' });
     $('agree').focus();
   });
+  $('rulesBtn').addEventListener('click', function () { $('rulesModal').classList.remove('hidden'); $('closeRules').focus(); });
+  $('closeRules').addEventListener('click', function () { $('rulesModal').classList.add('hidden'); });
+  $('rulesModal').addEventListener('click', function (e) { if (e.target === $('rulesModal')) $('rulesModal').classList.add('hidden'); });
   document.querySelectorAll('.accHead').forEach(function (head) {
     head.addEventListener('click', function () {
       var sec = head.closest('.accordion').getAttribute('data-section');
@@ -665,7 +671,7 @@ window.__INSTITUTIONS__ = {"u":["ময়মনসিংহ সদর","ত্�
   $('chatMenu').addEventListener('click', function (e) { e.stopPropagation(); });
   document.addEventListener('click', function () { closeMenu(); });
   document.addEventListener('keydown', function (e) {
-    if (e.key === 'Escape') { closeMenu(); closeNextModal(); }
+    if (e.key === 'Escape') { closeMenu(); closeNextModal(); $('rulesModal').classList.add('hidden'); }
   });
   $('nextBtn').addEventListener('click', function () {
     closeMenu(); $('nextModal').classList.remove('hidden'); $('confirmNext').focus();
