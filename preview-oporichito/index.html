@@ -17,7 +17,14 @@
   #landing { height:calc(100dvh - 32px); display:flex; flex-direction:column; text-align:center; }
   .landingTop { flex:0 0 auto; display:flex; flex-direction:column; }
   #vibe { flex:1 1 auto; min-height:0; display:flex; flex-direction:column; text-align:left; margin-top:8px; padding:14px; }
-  #vibe h2 { margin:0 0 4px; font-size:22px; flex:0 0 auto; }
+  #vibe h2 { margin:0; font-size:22px; }
+  .vibeHead { display:flex; align-items:center; gap:10px; flex:0 0 auto; margin-bottom:4px; }
+  .vibeHead h2 { flex:1; min-width:0; }
+  #skipBtn { flex:0 0 auto; background:#334155; color:#f8fafc; border:1px solid #64748b; padding:10px 14px; font-size:15px; }
+  #skipBtn:active { background:#475569; }
+  #skipHint { color:#fca5a5; font-weight:700; }
+  label.gate.highlight { outline:2px solid #eab308; outline-offset:4px; border-radius:8px; }
+  .version { color:#64748b; font-size:12px; text-align:center; margin:6px 0 0; }
   #vibe .hint, #vibe .pick { flex:0 0 auto; }
   #selectedSummary { flex:0 1 auto; max-height:76px; overflow-y:auto; }
   #accordions { flex:1 1 auto; min-height:0; display:flex; flex-direction:column; gap:8px; margin-top:10px; }
@@ -119,7 +126,7 @@
     </div>
     <div class="mid">
       <button id="continueBtn" class="primary" disabled>কন্টিনিউ</button>
-      <label class="gate">
+      <label class="gate" id="gateLabel">
         <input type="checkbox" id="agree">
         <span>আমার বয়স <strong>১৮ বছর বা তার বেশি</strong> এবং আমি নিয়মগুলো মেনে চলতে রাজি আছি।</span>
       </label>
@@ -128,8 +135,12 @@
 
    <!-- Vibe Match: optional, bottom of first page -->
    <div id="vibe" class="card">
-    <h2>✨ Vibe Match <span style="font-size:15px;color:#94a3b8">(ঐচ্ছিক)</span></h2>
-    <p class="hint">চাইলে নিজের স্কুল/কলেজ/বিশ্ববিদ্যালয় সিলেক্ট করো, একই প্রতিষ্ঠানের কারো সঙ্গে আগে ম্যাচ হবে; না চাইলে স্কিপ করে সরাসরি উপরে <strong>কন্টিনিউ</strong> চাপো।</p>
+    <div class="vibeHead">
+      <h2>✨ Vibe Match <span style="font-size:15px;color:#94a3b8">(ঐচ্ছিক)</span></h2>
+      <button type="button" id="skipBtn">স্কিপ করো →</button>
+    </div>
+    <p class="hint">চাইলে নিজের স্কুল/কলেজ/বিশ্ববিদ্যালয় সিলেক্ট করো, একই প্রতিষ্ঠানের কারো সঙ্গে আগে ম্যাচ হবে; না চাইলে <strong>স্কিপ করো</strong> বাটনে চাপ দিলেই সরাসরি আড্ডা শুরু হবে।</p>
+    <p class="hint hidden" id="skipHint" role="alert"></p>
     <p class="pick">স্কিপ (০টা) অথবা ৩–৬টা প্রতিষ্ঠান সিলেক্ট করো <span id="pickCount">(০/৬)</span></p>
     <p class="hint" id="pickHint">তালিকা লোড হচ্ছে…</p>
     <div id="selectedSummary" aria-label="সিলেক্ট করা প্রতিষ্ঠান"></div>
@@ -189,6 +200,7 @@
           <li>চ্যাট শেষ হলেই মেসেজ মুছে যায়; সার্ভারে সংরক্ষণ হয় না।</li>
         </ul>
       </details>
+      <p class="version">ভার্সন ৪</p>
     </div>
   </section>
 
@@ -561,8 +573,36 @@ window.__INSTITUTIONS__ = {"u":["ময়মনসিংহ সদর","ত্�
   }
 
   /* ---------- Wiring ---------- */
-  $('agree').addEventListener('change', refreshStart);
-  $('continueBtn').addEventListener('click', function () { if ($('agree').checked) show('landing'); });
+  $('agree').addEventListener('change', function () {
+    if ($('agree').checked) { $('gateLabel').classList.remove('highlight'); $('skipHint').classList.add('hidden'); }
+    refreshStart();
+  });
+  $('continueBtn').addEventListener('click', function () { if ($('agree').checked) join(); });
+  $('skipBtn').addEventListener('click', function () {
+    // Explicit skip: clear any Vibe Match selections and close accordions.
+    selected.clear();
+    sessionStorage.setItem('oporichito-institutions', '[]');
+    document.querySelectorAll('.accordion').forEach(function (acc) {
+      acc.classList.remove('open');
+      var panel = acc.querySelector('.accPanel');
+      if (panel) panel.classList.add('hidden');
+      var head = acc.querySelector('.accHead');
+      if (head) {
+        head.setAttribute('aria-expanded', 'false');
+        var arrow = head.querySelector('.accArrow');
+        if (arrow) arrow.textContent = '▾';
+      }
+    });
+    refreshPick();
+    if ($('agree').checked) { join(); return; }
+    // 18+ not ticked yet: point at the checkbox instead of starting.
+    $('gateLabel').classList.add('highlight');
+    var hint = $('skipHint');
+    hint.textContent = 'আগে ১৮+ টিক দাও, তারপর কন্টিনিউ/স্কিপ';
+    hint.classList.remove('hidden');
+    $('gateLabel').scrollIntoView({ behavior: 'smooth', block: 'center' });
+    $('agree').focus();
+  });
   document.querySelectorAll('.accHead').forEach(function (head) {
     head.addEventListener('click', function () {
       var sec = head.closest('.accordion').getAttribute('data-section');
